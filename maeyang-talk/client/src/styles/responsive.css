@@ -1,0 +1,17 @@
+@media (max-width: 768px) {
+    .app-layout {
+      grid-template-columns: 1fr;
+    }
+  
+    .side-menu {
+      flex-direction: row;
+      justify-content: space-around;
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+    }
+  
+    .chat-list {
+      display: none;
+    }
+  }
+  

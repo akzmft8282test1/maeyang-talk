@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const http = require("http");
 const authRoutes = require("./routes/auth");
-const setupWebSocket = require("./ws-server");
+const { initWebSocket } = require("./websocket");
 
 const app = express();
 app.use(cors());
@@ -16,8 +16,14 @@ app.use("/api/rooms", roomRoutes);
 const inviteRoutes = require("./routes/invite");
 app.use("/api/invites", inviteRoutes);
 
+const profileRoutes = require("./routes/profile");
+app.use("/api/profile", profileRoutes);
+
+const messageRoutes = require("./routes/message");
+app.use("/api/messages", messageRoutes);
+
 const server = http.createServer(app);
-setupWebSocket(server);
+initWebSocket(server);
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`HTTP+WS 서버 실행중 (PORT: ${PORT})`));

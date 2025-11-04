@@ -16,5 +16,7 @@ router.post("/", verifyToken, createRoom);
 router.put("/:id", verifyToken, updateRoom);
 router.delete("/:id", verifyToken, deleteRoom);
 router.get("/:id/qrcode", verifyToken, generateRoomQRCode);
+const { togglePostick } = require('../controllers/roomController');
+router.put('/:room_id/postick', verifyToken, togglePostick);
 
 module.exports = router;

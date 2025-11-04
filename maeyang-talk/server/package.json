@@ -15,7 +15,8 @@
       "dotenv": "latest",
       "bcrypt": "latest",
       "jsonwebtoken": "latest",
-      "multer": "latest"
+      "multer": "latest",
+      "uuid":"latest"
     },
     "devDependencies": {
       "nodemon": "latest"
