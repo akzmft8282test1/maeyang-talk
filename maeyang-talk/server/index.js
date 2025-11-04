@@ -22,6 +22,9 @@ app.use("/api/profile", profileRoutes);
 const messageRoutes = require("./routes/message");
 app.use("/api/messages", messageRoutes);
 
+const fileRoutes = require("./routes/file");
+app.use("/api/files", fileRoutes);
+
 const server = http.createServer(app);
 initWebSocket(server);
 
