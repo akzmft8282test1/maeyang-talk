@@ -60,12 +60,43 @@ export default function RoomChat({ roomId, user }) {
               msg.sender_id === user.id ? "mine" : "other"
             }`}
           >
-            {msg.content}
+            <div
+              dangerouslySetInnerHTML={{ __html: msg.content }} // 이모티콘과 파일 링크 표시
+            />
           </div>
         ))}
       </div>
 
       <div className="chat-input">
+        {/* 이모티콘 선택 */}
+        <EmojiPicker
+          onSelect={(src) => {
+            ws.current.send(
+              JSON.stringify({
+                type: "message",
+                room_id: roomId,
+                sender_id: user.id,
+                content: `<img src="${src}" alt="emoji" style="width:40px" />`, // 이모티콘 메시지
+              })
+            );
+          }}
+        />
+
+        {/* 파일 업로드 */}
+        <FileUpload
+          onUpload={(url) => {
+            ws.current.send(
+              JSON.stringify({
+                type: "message",
+                room_id: roomId,
+                sender_id: user.id,
+                content: `<a href="${url}" target="_blank">📁 파일 보기</a>`, // 파일 링크 메시지
+              })
+            );
+          }}
+        />
+
+        {/* 메시지 입력 */}
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
