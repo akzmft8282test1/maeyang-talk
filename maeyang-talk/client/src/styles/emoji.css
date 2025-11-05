@@ -1,0 +1,24 @@
+.emoji-picker {
+  position: relative;
+}
+
+.emoji-panel {
+  position: absolute;
+  bottom: 45px;
+  display: flex;
+  gap: 10px;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.emoji-panel img {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.emoji-panel img:hover {
+  transform: scale(1.2);
+}

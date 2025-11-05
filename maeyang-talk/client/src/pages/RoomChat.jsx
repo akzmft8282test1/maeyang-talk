@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import FileUpload from "../components/FileUpload";
+import EmojiPicker from "../components/EmojiPicker";
 
 export default function RoomChat({ roomId, user }) {
   const [messages, setMessages] = useState([]);
