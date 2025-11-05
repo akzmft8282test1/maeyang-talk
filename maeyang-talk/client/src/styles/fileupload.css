@@ -1,0 +1,12 @@
+.file-upload label {
+  background: var(--accent-color);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.file-upload label.uploading {
+  background: gray;
+  cursor: not-allowed;
+}
